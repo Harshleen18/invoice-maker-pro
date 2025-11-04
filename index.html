@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Invoice Generator</title>
+    <title>Simple Invoice Generator - Dark Theme</title>
+    <!-- Google tag (gtag.js) for G-4C18GDB1S3 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4C18GDB1S3"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4C18GDB1S3');
+    </script>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -12,6 +20,22 @@
             --color-primary: #10b981; /* Emerald Green */
             --color-accent: #f59e0b; /* Amber */
         }
+        /* Custom styles for the dark theme */
+        .dark-card {
+            background-color: #1f2937; /* Dark Gray - Tailwind gray-800 */
+            color: #f3f4f6; /* Light text - Tailwind gray-100 */
+            border-color: #374151; /* Darker border - Tailwind gray-700 */
+        }
+        .dark-input {
+            background-color: #374151; /* Tailwind gray-700 */
+            color: #f3f4f6;
+            border-color: #4b5563; /* Tailwind gray-600 */
+        }
+        .dark-input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 1px var(--color-primary);
+        }
+        
         /* Custom styles for the print view */
         @media print {
             body { 
@@ -23,7 +47,7 @@
             .no-print {
                 display: none !important;
             }
-            /* Ensure the invoice card takes full width */
+            /* Ensure the invoice card takes full width and is light for printing */
             .invoice-card {
                 box-shadow: none !important;
                 border: none !important;
@@ -31,13 +55,16 @@
                 max-width: 100% !important;
                 margin: 0 !important;
                 padding: 0 !important;
+                background-color: #ffffff !important;
+                color: #1f2937 !important; /* Ensure dark text on white background */
             }
             .invoice-table th, .invoice-table td {
                 padding: 0.5rem !important;
                 font-size: 0.8rem !important;
+                border-color: #e5e7eb !important; /* Light gray lines */
             }
             /* Ensure inputs are not visible, but text content is */
-            input[type="text"], textarea {
+            input[type="text"], textarea, input[type="number"], [contenteditable] {
                 border: none !important;
                 background-color: transparent !important;
                 resize: none;
@@ -45,12 +72,14 @@
                 margin: 0;
                 width: 100%;
                 box-shadow: none !important;
+                text-align: inherit; 
+                color: #1f2937 !important; /* Dark text on white paper */
             }
-            /* Fix for contentEditable in print */
-            [contenteditable] {
-                border: none;
-                padding: 0;
-            }
+            .bg-primary { background-color: #10b981 !important; -webkit-print-color-adjust: exact; color-adjust: exact; }
+            .text-white { color: #ffffff !important; }
+            .bg-gray-50 { background-color: #f9fafb !important; -webkit-print-color-adjust: exact; color-adjust: exact; }
+            .text-primary { color: #10b981 !important; }
+            .text-gray-600 { color: #4b5563 !important; }
         }
     </style>
     <script>
@@ -60,6 +89,7 @@
                     colors: {
                         'primary': '#10b981', // Emerald Green
                         'secondary': '#f59e0b', // Amber
+                        'dark-bg': '#111827', // Extra Dark Blue
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
@@ -69,12 +99,12 @@
         }
     </script>
 </head>
-<body class="bg-gray-100 font-sans p-4 sm:p-8 min-h-screen flex flex-col items-center">
+<body class="bg-dark-bg font-sans p-4 sm:p-8 min-h-screen flex flex-col items-center text-gray-100">
 
     <!-- Header and Controls (No Print) -->
     <div class="no-print w-full max-w-4xl text-center mb-6">
-        <h1 class="text-3xl font-bold text-gray-800">Invoice Generator</h1>
-        <p class="text-gray-500 mt-1">Generate professional invoices for free. Get paid faster.</p>
+        <h1 class="text-3xl font-bold text-gray-100">Invoice Maker Pro</h1>
+        <p class="text-gray-400 mt-1">Generate professional invoices for free. Get paid faster.</p>
         <button id="printButton" class="mt-4 bg-primary hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
             Print Invoice
         </button>
@@ -84,40 +114,40 @@
     </div>
 
     <!-- Main Invoice Card (Printable Area) -->
-    <div id="invoice" class="invoice-card w-full max-w-4xl bg-white rounded-xl shadow-2xl p-6 sm:p-10 border border-gray-200">
+    <div id="invoice" class="invoice-card dark-card w-full max-w-4xl rounded-xl shadow-2xl p-6 sm:p-10 border border-gray-700">
         
         <!-- Header Section -->
-        <div class="flex flex-col sm:flex-row justify-between items-start mb-10 border-b border-gray-200 pb-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start mb-10 border-b border-gray-700 pb-6">
             <div class="text-3xl font-extrabold text-primary mb-4 sm:mb-0">INVOICE</div>
             <div class="text-right">
-                <div class="text-lg font-bold text-gray-800" contenteditable="true">Your Company Name</div>
-                <div class="text-sm text-gray-600" contenteditable="true">123 Business Rd, City, State 12345</div>
-                <div class="text-sm text-gray-600" contenteditable="true">Email: your@email.com | Phone: (555) 555-5555</div>
+                <div class="text-lg font-bold text-gray-100" contenteditable="true">Your Company Name</div>
+                <div class="text-sm text-gray-400" contenteditable="true">123 Business Rd, City, State 12345</div>
+                <div class="text-sm text-gray-400" contenteditable="true">Email: your@email.com | Phone: (555) 555-5555</div>
             </div>
         </div>
 
         <!-- Bill To / Details -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
             <div>
-                <div class="text-xs font-semibold uppercase text-gray-500 mb-1">Billed To:</div>
-                <textarea rows="4" class="w-full text-sm font-medium text-gray-800 border border-gray-300 rounded-lg p-2 resize-none focus:ring-primary focus:border-primary" placeholder="Client Name&#10;Client Address&#10;Client Phone/Email"></textarea>
+                <div class="text-xs font-semibold uppercase text-gray-400 mb-1">Billed To:</div>
+                <textarea rows="4" class="w-full text-sm font-medium dark-input rounded-lg p-2 resize-none focus:ring-primary focus:border-primary" placeholder="Client Name&#10;Client Address&#10;Client Phone/Email"></textarea>
             </div>
             <div class="sm:col-span-2 grid grid-cols-2 gap-4">
                 <div>
-                    <div class="text-xs font-semibold uppercase text-gray-500 mb-1">Invoice Number:</div>
-                    <input type="text" value="INV-2025-001" class="w-full text-sm font-medium text-gray-800 border border-gray-300 rounded-lg p-2 focus:ring-primary focus:border-primary">
+                    <div class="text-xs font-semibold uppercase text-gray-400 mb-1">Invoice Number:</div>
+                    <input type="text" value="INV-2025-001" class="w-full text-sm font-medium dark-input rounded-lg p-2 focus:ring-primary focus:border-primary">
                 </div>
                 <div>
-                    <div class="text-xs font-semibold uppercase text-gray-500 mb-1">Date Issued:</div>
-                    <input type="text" id="dateIssued" class="w-full text-sm font-medium text-gray-800 border border-gray-300 rounded-lg p-2 focus:ring-primary focus:border-primary">
+                    <div class="text-xs font-semibold uppercase text-gray-400 mb-1">Date Issued:</div>
+                    <input type="text" id="dateIssued" class="w-full text-sm font-medium dark-input rounded-lg p-2 focus:ring-primary focus:border-primary">
                 </div>
                 <div>
-                    <div class="text-xs font-semibold uppercase text-gray-500 mb-1">Payment Due:</div>
-                    <input type="text" id="dateDue" class="w-full text-sm font-medium text-gray-800 border border-gray-300 rounded-lg p-2 focus:ring-primary focus:border-primary">
+                    <div class="text-xs font-semibold uppercase text-gray-400 mb-1">Payment Due:</div>
+                    <input type="text" id="dateDue" class="w-full text-sm font-medium dark-input rounded-lg p-2 focus:ring-primary focus:border-primary">
                 </div>
                 <div>
-                    <div class="text-xs font-semibold uppercase text-gray-500 mb-1">P.O. Number (Optional):</div>
-                    <input type="text" class="w-full text-sm font-medium text-gray-800 border border-gray-300 rounded-lg p-2 focus:ring-primary focus:border-primary">
+                    <div class="text-xs font-semibold uppercase text-gray-400 mb-1">P.O. Number (Optional):</div>
+                    <input type="text" class="w-full text-sm font-medium dark-input rounded-lg p-2 focus:ring-primary focus:border-primary">
                 </div>
             </div>
         </div>
@@ -127,21 +157,21 @@
             <table class="w-full text-left table-auto invoice-table">
                 <thead>
                     <tr class="bg-primary text-white text-sm uppercase">
-                        <th class="py-3 px-4 w-1/2 rounded-tl-lg">Description</th>
-                        <th class="py-3 px-4 text-right">Qty</th>
-                        <th class="py-3 px-4 text-right">Price</th>
+                        <th class="py-3 px-4 w-1/2 rounded-tl-lg" contenteditable="true">Description</th>
+                        <th class="py-3 px-4 text-right" contenteditable="true">Qty</th>
+                        <th class="py-3 px-4 text-right" contenteditable="true">Price</th>
                         <th class="py-3 px-4 text-right rounded-tr-lg">Amount</th>
                         <th class="py-3 px-4 no-print"></th>
                     </tr>
                 </thead>
-                <tbody id="invoiceTableBody" class="divide-y divide-gray-200 text-gray-800 text-sm">
+                <tbody id="invoiceTableBody" class="divide-y divide-gray-700 text-gray-100 text-sm">
                     <!-- Default Row -->
                     <tr class="item-row">
-                        <td class="py-4 px-4"><input type="text" value="Web Design Services" class="description-input w-full"></td>
-                        <td class="py-4 px-4 text-right"><input type="number" value="1" min="1" class="qty-input w-16 text-right" oninput="calculateInvoice()"></td>
-                        <td class="py-4 px-4 text-right"><input type="number" value="500" min="0" step="0.01" class="price-input w-20 text-right" oninput="calculateInvoice()"></td>
+                        <td class="py-4 px-4"><input type="text" value="Web Design Services" class="description-input w-full dark-input"></td>
+                        <td class="py-4 px-4 text-right"><input type="number" value="1" min="1" class="qty-input w-16 text-right dark-input" oninput="calculateInvoice()"></td>
+                        <td class="py-4 px-4 text-right"><input type="number" value="500" min="0" step="0.01" class="price-input w-20 text-right dark-input" oninput="calculateInvoice()"></td>
                         <td class="py-4 px-4 text-right font-medium amount-cell">$500.00</td>
-                        <td class="py-4 px-4 no-print"><button onclick="removeItem(this)" class="text-red-500 hover:text-red-700 font-bold text-lg leading-none" title="Remove Item">&times;</button></td>
+                        <td class="py-4 px-4 no-print"><button onclick="removeItem(this)" class="text-red-500 hover:text-red-400 font-bold text-lg leading-none" title="Remove Item">&times;</button></td>
                     </tr>
                 </tbody>
             </table>
@@ -151,20 +181,20 @@
         <div class="flex justify-end">
             <div class="w-full sm:w-1/2">
                 <div class="text-sm">
-                    <div class="flex justify-between py-2 border-t border-gray-200">
-                        <span class="text-gray-600">Subtotal:</span>
-                        <span id="subTotal" class="font-medium">$0.00</span>
+                    <div class="flex justify-between py-2 border-t border-gray-700">
+                        <span class="text-gray-400">Subtotal:</span>
+                        <span id="subTotal" class="font-medium text-gray-100">$0.00</span>
                     </div>
                     <div class="flex justify-between py-2">
-                        <span class="text-gray-600">Tax Rate (%):</span>
-                        <input type="number" id="taxRate" value="7.5" min="0" max="100" step="0.1" class="w-16 text-right border-gray-300 rounded-lg text-sm p-1 focus:ring-primary focus:border-primary" oninput="calculateInvoice()">
+                        <span class="text-gray-400">Tax Rate (%):</span>
+                        <input type="number" id="taxRate" value="7.5" min="0" max="100" step="0.1" class="w-16 text-right dark-input rounded-lg text-sm p-1 focus:ring-primary focus:border-primary" oninput="calculateInvoice()">
                     </div>
-                    <div class="flex justify-between py-2 border-b border-gray-200">
-                        <span class="text-gray-600">Tax Amount:</span>
-                        <span id="taxAmount" class="font-medium">$0.00</span>
+                    <div class="flex justify-between py-2 border-b border-gray-700">
+                        <span class="text-gray-400">Tax Amount:</span>
+                        <span id="taxAmount" class="font-medium text-gray-100">$0.00</span>
                     </div>
-                    <div class="flex justify-between py-4 text-lg font-bold bg-gray-50 rounded-b-lg px-2">
-                        <span>Total Due:</span>
+                    <div class="flex justify-between py-4 text-lg font-bold bg-gray-700/50 rounded-b-lg px-2">
+                        <span class="text-gray-100">Total Due:</span>
                         <span id="grandTotal" class="text-primary">$0.00</span>
                     </div>
                 </div>
@@ -172,9 +202,9 @@
         </div>
         
         <!-- Footer Notes and Signature -->
-        <div class="mt-10 pt-6 border-t border-gray-200">
-            <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Notes & Payment Terms:</div>
-            <textarea rows="3" class="w-full text-sm text-gray-700 border border-gray-300 rounded-lg p-3 resize-none focus:ring-primary focus:border-primary" placeholder="Payment due within 30 days. Thank you for your business!"></textarea>
+        <div class="mt-10 pt-6 border-t border-gray-700">
+            <div class="text-xs font-semibold uppercase text-gray-400 mb-2">Notes & Payment Terms:</div>
+            <textarea rows="3" class="w-full text-sm dark-input rounded-lg p-3 resize-none focus:ring-primary focus:border-primary" placeholder="Payment due within 30 days. Thank you for your business!"></textarea>
         </div>
 
     </div>
@@ -204,11 +234,11 @@
             const row = document.createElement('tr');
             row.classList.add('item-row');
             row.innerHTML = `
-                <td class="py-4 px-4"><input type="text" value="New Service/Product" class="description-input w-full"></td>
-                <td class="py-4 px-4 text-right"><input type="number" value="1" min="1" class="qty-input w-16 text-right" oninput="calculateInvoice()"></td>
-                <td class="py-4 px-4 text-right"><input type="number" value="100.00" min="0" step="0.01" class="price-input w-20 text-right" oninput="calculateInvoice()"></td>
+                <td class="py-4 px-4"><input type="text" value="New Service/Product" class="description-input w-full dark-input"></td>
+                <td class="py-4 px-4 text-right"><input type="number" value="1" min="1" class="qty-input w-16 text-right dark-input" oninput="calculateInvoice()"></td>
+                <td class="py-4 px-4 text-right"><input type="number" value="100.00" min="0" step="0.01" class="price-input w-20 text-right dark-input" oninput="calculateInvoice()"></td>
                 <td class="py-4 px-4 text-right font-medium amount-cell">$100.00</td>
-                <td class="py-4 px-4 no-print"><button onclick="removeItem(this)" class="text-red-500 hover:text-red-700 font-bold text-lg leading-none" title="Remove Item">&times;</button></td>
+                <td class="py-4 px-4 no-print"><button onclick="removeItem(this)" class="text-red-500 hover:text-red-400 font-bold text-lg leading-none" title="Remove Item">&times;</button></td>
             `;
             return row;
         }
